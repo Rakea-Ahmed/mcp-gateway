@@ -1,4 +1,4 @@
-# Arafat MCP Gateway
+MCP Gateway
 
 Centralized MCP gateway for AI development infrastructure. One public endpoint
 (`https://mcp.yourdomain.com/mcp`, MCP Streamable HTTP) fronts multiple
