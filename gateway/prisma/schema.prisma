@@ -1,0 +1,39 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// type: "local" workspaces resolve under rootPath on the gateway host.
+// type: "remote" workspaces live behind a LocalBridge agent (agentUrl + sealed agentToken).
+model Project {
+  id              String   @id
+  name            String
+  type            String   @default("local")
+  rootPath        String?
+  agentUrl        String?
+  agentToken      String?
+  testCommand     String?
+  services        Json?
+  allowedCommands String[] @default([])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  at         DateTime @default(now())
+  principal  String
+  tool       String
+  projectId  String?
+  args       Json?
+  ok         Boolean
+  error      String?
+  durationMs Int
+
+  @@index([projectId, at])
+  @@index([principal, at])
+}

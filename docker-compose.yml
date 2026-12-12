@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: arafat_mcp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gateway -d arafat_mcp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  gateway:
+    build: ./gateway
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://gateway:${DB_PASSWORD}@db:5432/arafat_mcp
+      SECRETS_KEY: ${SECRETS_KEY}
+      CONFIG_DIR: /config
+    volumes:
+      - ./config:/config:ro
+      - workspaces:/workspaces
+    networks:
+      - internal
+      - public
+    ports:
+      - "127.0.0.1:3000:3000"
+
+networks:
+  internal:
+    internal: true
+  public:
+
+volumes:
+  pgdata:
+  workspaces:

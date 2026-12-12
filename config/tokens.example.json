@@ -1,0 +1,14 @@
+[
+  {
+    "token": "REPLACE_WITH_LONG_RANDOM_TOKEN",
+    "principal": "arafat",
+    "role": "admin",
+    "projects": ["*"]
+  },
+  {
+    "token": "REPLACE_WITH_DEV_TOKEN",
+    "principal": "dev-client",
+    "role": "developer",
+    "projects": ["buul", "easy-mfi", "sarraf", "rayah-hr", "generex"]
+  }
+]
